@@ -4,7 +4,7 @@
 |---|---|---|---|
 | 0 | Подготовка: README.md, spec.md, PLAN.md, AGENTS.md, .gitignore | done | Репозиторий создан, все файлы на месте, node_modules не в git |
 | 1 | Каркас: server.js, public/index.html, package.json с express | done | `npm start` → localhost:3000 показывает страницу, /api/health отвечает {"ok":true} |
-| 2 | SQLite: подключение и таблица записей | todo | |
+| 2 | SQLite: подключение и таблица записей | done | При старте создаётся data/borya.db с таблицами bookings и feedings; файл БД не попадает в git |
 | 3 | API: получить слоты на текущую дату | todo | |
 | 4 | API: записаться в слот; повторная запись в занятый слот отклоняется | todo | |
 | 5 | Страница: текущая дата и пять слотов | todo | |
