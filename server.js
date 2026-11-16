@@ -72,6 +72,30 @@ app.post('/api/bookings', (req, res) => {
     return res.status(500).json({ error: 'Ошибка сервера' });
   }
 });
+// Последнее кормление
+app.get('/api/feeding/last', (req, res) => {
+  const row = db
+    .prepare('SELECT fed_at, full_name FROM feedings ORDER BY id DESC LIMIT 1')
+    .get();
+  res.json({
+    last: row ? { fedAt: row.fed_at, fullName: row.full_name } : null,
+  });
+});
+
+// Отметить кормление
+app.post('/api/feeding', (req, res) => {
+  const fullName = String(req.body?.fullName ?? '').trim();
+
+  if (!fullName) {
+    return res.status(400).json({ error: 'Введите ФИО того, кто покормил' });
+  }
+  if (fullName.length > 100) {
+    return res.status(400).json({ error: 'ФИО слишком длинное (максимум 100 символов)' });
+  }
+
+  db.prepare('INSERT INTO feedings (full_name) VALUES (?)').run(fullName);
+  return res.status(201).json({ ok: true });
+});
 
 app.listen(PORT, (err) => {
   if (err) {

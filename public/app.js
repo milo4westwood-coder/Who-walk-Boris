@@ -107,3 +107,56 @@ form.addEventListener('submit', async (e) => {
 });
 
 loadSlots();
+// ---------- Карточка последнего кормления ----------
+const feedingLastEl = document.getElementById('feeding-last');
+const feedingForm = document.getElementById('feeding-form');
+const feedingName = document.getElementById('feeding-name');
+
+function formatFedAt(s) {
+  const [d, t] = s.split(' ');
+  const [, m, dd] = d.split('-');
+  return `${dd}.${m} в ${t.slice(0, 5)}`;
+}
+
+async function loadFeeding() {
+  try {
+    const res = await fetch('/api/feeding/last');
+    if (!res.ok) throw new Error();
+    const data = await res.json();
+    feedingLastEl.textContent = data.last
+      ? `${formatFedAt(data.last.fedAt)}, ${data.last.fullName}`
+      : 'Пока не кормили';
+  } catch {
+    feedingLastEl.textContent = 'Не удалось загрузить';
+  }
+}
+
+feedingForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const fullName = feedingName.value.trim();
+  if (!fullName) {
+    showMessage('Введите ФИО того, кто покормил', 'error');
+    return;
+  }
+
+  try {
+    const res = await fetch('/api/feeding', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ fullName }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok) {
+      showMessage('Кормление отмечено', 'ok');
+      feedingName.value = '';
+    } else {
+      showMessage(data.error || 'Не удалось отметить кормление', 'error');
+    }
+  } catch {
+    showMessage('Нет связи с сервером. Попробуйте ещё раз.', 'error');
+  }
+
+  await loadFeeding();
+});
+
+loadFeeding();

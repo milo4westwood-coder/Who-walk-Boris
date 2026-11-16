@@ -21,12 +21,23 @@
     .message { margin-top: 12px; padding: 10px; border-radius: 8px; display: none; }
     .message.error { display: block; background: #fdecea; color: #b71c1c; }
     .message.ok { display: block; background: #e8f5e9; color: #1b5e20; }
+      .feeding { background: #fff8e1; border-radius: 10px; padding: 12px 14px; margin: 16px 0; }
+    .feeding .label { color: #8d6e63; font-size: 14px; }
+    #feeding-form { display: flex; flex-direction: row; gap: 8px; margin-top: 8px; }
+    #feeding-form input { flex: 1; }
   </style>
 </head>
 <body>
   <h1>Кто выгуливает Бориса</h1>
   <p id="date">Загрузка…</p>
-
+  <section class="feeding">
+    <span class="label">Последнее кормление</span><br>
+    <strong id="feeding-last">—</strong>
+    <form id="feeding-form">
+      <input id="feeding-name" placeholder="ФИО" maxlength="100" autocomplete="off">
+      <button type="submit">Покормил(а)</button>
+    </form>
+  </section>
   <ul id="slots" class="slots"></ul>
 
   <form id="booking-form">
