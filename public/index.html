@@ -4,9 +4,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Кто выгуливает Бориса</title>
+  <style>
+    body { font-family: -apple-system, system-ui, sans-serif; max-width: 520px; margin: 40px auto; padding: 0 16px; color: #222; }
+    h1 { margin-bottom: 4px; }
+    #date { color: #666; margin-top: 0; }
+    .slots { list-style: none; padding: 0; display: grid; gap: 8px; }
+    .slot { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 10px; border: 2px solid transparent; }
+    .slot.free { background: #e8f5e9; cursor: pointer; }
+    .slot.free:hover, .slot.selected { border-color: #2e7d32; }
+    .slot.busy { background: #f1f1f1; color: #777; }
+    .time { font-weight: 600; font-size: 18px; }
+    form { margin-top: 20px; display: none; gap: 8px; flex-direction: column; }
+    form.visible { display: flex; }
+    input, button { font-size: 16px; padding: 10px; border-radius: 8px; border: 1px solid #ccc; }
+    button { background: #2e7d32; color: #fff; border: none; cursor: pointer; }
+    .message { margin-top: 12px; padding: 10px; border-radius: 8px; display: none; }
+    .message.error { display: block; background: #fdecea; color: #b71c1c; }
+    .message.ok { display: block; background: #e8f5e9; color: #1b5e20; }
+  </style>
 </head>
 <body>
   <h1>Кто выгуливает Бориса</h1>
-  <p>Каркас работает. Слоты появятся на следующем шаге.</p>
+  <p id="date">Загрузка…</p>
+
+  <ul id="slots" class="slots"></ul>
+
+  <form id="booking-form">
+    <label for="fullName">Запись на <strong id="selected-time"></strong></label>
+    <input id="fullName" placeholder="Фамилия Имя Отчество" maxlength="100" autocomplete="off">
+    <button type="submit">Записаться</button>
+  </form>
+
+  <div id="message" class="message"></div>
+
+  <script src="app.js"></script>
 </body>
 </html>
